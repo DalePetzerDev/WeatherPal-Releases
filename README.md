@@ -9,60 +9,61 @@ Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android
 - **Latest release:** [github.com/DalePetzerDev/WeatherPal-Releases/releases/latest](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/WeatherPal-Releases/releases](https://github.com/DalePetzerDev/WeatherPal-Releases/releases)
 
-## Current build — v2.0.1
+## Current build — v2.0.2
 
 | | |
 | --- | --- |
-| File | `WeatherPal-2.0.1.apk` |
-| Size | 3.26 MB (3,414,448 bytes) |
-| SHA-256 | `199BC9D41DE5FB47D927ADEF33CEB48085127D59C699C817556F7751B163E6` |
+| File | `WeatherPal-2.0.2.apk` |
+| Size | 3.26 MB (3,417,114 bytes) |
+| SHA-256 | `FF702ACCF867A21E7C254670FCC28E86C96D178E3ABDA388BABB1710BA6C143D` |
 | Package | `com.weatherpal.app` |
-| Version | 2.0.1 (versionCode 3) |
+| Version | 2.0.2 (versionCode 4) |
 | Android | 16+ (minSdk 36, targetSdk 36) |
 | Build type | Release-signed, R8-optimized |
 | Signing certificate SHA-256 | `ee4f394c15b8bad0b48629777740641e9becd2e123f916a52087cbb535d0f31d` |
-
-v2.0.1 is a maintenance release that validates the in-app update channel. It contains the same feature set as v2.0.0 and upgrades in place because it uses the same package and signing key with a higher version code. Fresh installs can use v2.0.1 directly.
 
 ### Install
 
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest) on an Android 16+ device.
-2. Download `WeatherPal-2.0.1.apk` (or the latest version offered).
+2. Download `WeatherPal-2.0.2.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 
 **With adb**
 
 ```powershell
-adb install -r WeatherPal-2.0.1.apk
+adb install -r WeatherPal-2.0.2.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\WeatherPal-2.0.1.apk -Algorithm SHA256
+Get-FileHash .\WeatherPal-2.0.2.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
 
 ## In-app updates
 
-Weather Pal checks this public repository for new releases when it opens and from **Customize → App updates → Check for updates**.
+Weather Pal checks this repository for a newer release **every time you open the app** and shows an update prompt automatically — you don't need to check manually.
 
-When a newer version is available, an in-app prompt lets you choose **Update now** or **Later**. Update now downloads the APK inside the app, verifies it (SHA-256 when GitHub provides a digest, plus package name, signing key and a higher version code), then hands it to Android's installer. The APK installs **in place** over the old version, keeping your places, home layout, alert settings and widgets.
-
-The first update asks you to allow **Install unknown apps** for Weather Pal once — Weather Pal opens that setting for you. Android's installer always shows the final confirmation. **Later** hides the prompt for 24 hours for that version; it will ask again after that or when you check manually.
+- **Update now** downloads the APK inside the app, verifies it (SHA-256 when GitHub provides a digest, plus package name, signing key and a higher version code), then hands it to Android's installer. The APK installs **in place** over the old version, keeping your places, home layout, alert settings and widgets.
+- **Later** hides the prompt for the current session; the next time you open the app, it asks again. Bringing the app back from the background after a minute or more also checks again.
+- The first update asks you to allow **Install unknown apps** for Weather Pal once — Weather Pal opens that setting for you. Android's installer always shows the final confirmation.
+- The **Check for an update now** button under **Customize → App updates** is only a fallback; normal use never requires it.
 
 ## What's in v2.0.x
 
-- **New name and identity** — **Weather Pal**, with a friendly cloud-pal logo, adaptive icon, themed monochrome icon and notification icon.
-- **Much faster** — R8-optimized release build is about **3.3 MB** instead of the old 65 MB debug build, with a much faster cold start and smooth scrolling.
-- **Tap any hour or day** — every hour in the Next 24 hours strip (and every day in the 7-day outlook) opens a full detail screen with metrics, temperature/rain/wind timelines, daylight position and an hour-by-hour list.
-- **Your home, your way** — reorder or hide Home sections by dragging the handle or using the arrows: At a glance, Next 24 hours, 7-day outlook, Rain timeline, Sun & daylight, and How we averaged it. The layout is saved automatically.
-- **Home-screen widgets** — Current conditions, Next hours and 7-day outlook widgets. They follow your active place, refresh in the background every 30 minutes, and tapping an hour or day opens its detail screen.
-- **In-app updates** — Update now or Later, download progress and verified in-place upgrades.
-- **Everything from before** — four-source robust averaging, full Sources breakdown, current location via GPS, saved places, rain/severe/daily notifications with quiet hours, and 34 passing unit tests.
+- **Next hours widget that fits three footprints** — **4 × 2** default (four hours across), **2 × 4** tall stack (four rows), and **5 × 1** strip (five hours across, sized to sit where a row of five app icons goes). Every cell opens the full hour detail screen.
+- **Current conditions and 7-day outlook widgets** — follow the active place, refresh in the background every 30 minutes, and deep-link into day detail.
+- **Automatic update prompts** on every app open.
+- **Hour & day detail screens** — tap any hour or day for full metrics, temperature/rain/wind timelines, daylight position and a tappable hour list.
+- **Customizable Home** — reorder sections by holding the drag handle or using the arrows, show or hide any section, and reset to defaults. Sections: At a glance, Next 24 hours, 7-day outlook, Rain timeline, Sun & daylight and How we averaged it.
+- **Weather Pal identity** — friendly cloud-pal logo, adaptive icon, themed monochrome icon, notification icon and widget mark.
+- **Fast, small release build** — R8-optimized APK around 3.3 MB.
+- **Four-source consensus** — Open-Meteo, MET Norway, DWD Bright Sky and World Weather Online via wttr.in, with outlier-aware averaging and a transparent Sources tab.
+- **Full alert controls** — rain thresholds, severe weather, daily outlook time, check frequency, quiet hours, live preview and test alert.
 
 ## Permissions
 
@@ -73,14 +74,15 @@ The first update asks you to allow **Install unknown apps** for Weather Pal once
 
 ## Good to know
 
+- The 5 × 1 strip is designed for a **5-column launcher grid**. Other grids or launchers with extra widget padding may need a resize; the widget switches layout by itself based on its current size.
 - Weather notifications are local alerts generated by Android WorkManager; delivery can be delayed by Doze or battery saver. There is no remote push server.
 - Severe-weather alerts are heuristic signals from averaged forecasts, **not official weather warnings**. Follow your local meteorological service for safety decisions.
 - English-only UI. The default place on first launch is Cape Town, South Africa.
-- Widgets and the full app UI were exercised on an Android 16 (API 36) emulator. Widget rendering can vary slightly by launcher.
 
 ## Release history
 
 | Version | Date | Notes |
 | --- | --- | --- |
-| v2.0.1 | 2026-12-18 | Maintenance/update-channel release; same features as v2.0.0, upgrades in place |
-| v2.0.0 | 2026-12-18 | Weather Pal launch: faster release build, hour/day detail screens, customizable Home, widgets, in-app updates |
+| v2.0.2 | 2026-12-18 | Next hours widget supports 4×2, 2×4 and 5×1 footprints; automatic update prompt on every app open |
+| v2.0.1 | 2026-12-18 | Update-channel validation release (upgrades in place over v2.0.0) |
+| v2.0.0 | 2026-12-18 | Weather Pal launch: fast release build, hour/day details, customizable Home, widgets, in-app updates |
