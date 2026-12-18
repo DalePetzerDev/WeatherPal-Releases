@@ -1,73 +1,82 @@
-# SkyMosaic — Releases
+# Weather Pal — Releases
 
-Installable APKs for **SkyMosaic**, a weather app for **Android 16+** that averages independent forecasts from four providers and gives you full control over weather notifications.
+Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android 16+** that averages four independent forecasts and lets you shape the home screen, add widgets and control every notification.
 
 > **This repository contains release binaries and install notes only. No source code lives here.** The source is maintained in a private repository.
 
 ## Download
 
-- **Latest release:** [github.com/DalePetzerDev/SkyMosaic-Releases/releases/latest](https://github.com/DalePetzerDev/SkyMosaic-Releases/releases/latest)
-- **v1.0.0 (pre-release):** [releases/tag/v1.0.0](https://github.com/DalePetzerDev/SkyMosaic-Releases/releases/tag/v1.0.0)
+- **Latest release:** [github.com/DalePetzerDev/WeatherPal-Releases/releases/latest](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest)
+- **All releases:** [github.com/DalePetzerDev/WeatherPal-Releases/releases](https://github.com/DalePetzerDev/WeatherPal-Releases/releases)
 
-## Current build — v1.0.0 (pre-release, debug-signed)
+## Current build — v2.0.0
 
 | | |
 | --- | --- |
-| File | `SkyMosaic-1.0.0-debug.apk` |
-| Size | 65.0 MB (68,162,704 bytes) |
-| SHA-256 | `527FE873B4EBC51337E23A10C32492D726A3757D6CFCAD64768B6F97DCA1E49E` |
-| Package | `com.skymosaic.weather` |
-| Version | 1.0.0 (versionCode 1) |
+| File | `WeatherPal-2.0.0.apk` |
+| Size | 3.26 MB (3,414,453 bytes) |
+| SHA-256 | `C17CF54AAB3E6EB3FF11A01388D394BAD1509C629881C6D93ECC6E40BA5ADC49` |
+| Package | `com.weatherpal.app` |
+| Version | 2.0.0 (versionCode 2) |
 | Android | 16+ (minSdk 36, targetSdk 36) |
-| Build type | Debug-signed — first installable build, not production-hardened |
+| Build type | Release-signed, R8-optimized |
 
 ### Install
 
 **On a phone**
 
-1. Open the [v1.0.0 release page](https://github.com/DalePetzerDev/SkyMosaic-Releases/releases/tag/v1.0.0) on an Android 16+ device.
-2. Download `SkyMosaic-1.0.0-debug.apk`.
+1. Open the [latest release page](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest) on an Android 16+ device.
+2. Download `WeatherPal-2.0.0.apk`.
 3. Allow installation from that source when Android asks, then open the app.
 
 **With adb**
 
 ```powershell
-adb install -r SkyMosaic-1.0.0-debug.apk
+adb install -r WeatherPal-2.0.0.apk
 ```
 
-After installing, optionally check the download:
+Verify the download:
 
 ```powershell
-Get-FileHash .\SkyMosaic-1.0.0-debug.apk -Algorithm SHA256
+Get-FileHash .\WeatherPal-2.0.0.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
 
-### What is in this build
+## In-app updates
 
-- **Four independent forecast sources** — Open-Meteo, MET Norway, DWD Bright Sky, and World Weather Online via wttr.in. No API keys or accounts.
-- **Robust averaging** — each metric is averaged independently; with three or more readings, far-off outliers are flagged and excluded so one bad source does not drag the result. All source readings and outliers stay visible on the **Sources** tab.
-- **Current location or selected location** — GPS "Use my current location", city search, saved places with temperature previews, and a removable/undoable place list.
-- **Weather-first UI** — dynamic day/night hero, 24-hour temperature and rain curve, 7-day blended outlook, quick stats, pull-to-refresh, and an offline snapshot fallback.
-- **User-controlled alerts** — master switch, monitored place, rain probability thresholds (50/60/70%), severe-weather rules, daily outlook time, check frequency, quiet hours, a live preview of what would trigger, and a test notification.
-- **24 passing JVM unit tests** covering the averaging math, outlier handling, provider parsers and alert rules.
+Weather Pal checks this public repository for new releases when it opens and from **Customize → App updates → Check for updates**.
 
-### Permissions the app may ask for
+When a newer version is available, an in-app prompt lets you choose **Update now** or **Later**. Update now downloads the APK inside the app, verifies it (SHA-256 when GitHub provides a digest, package name, signing key and version code), then hands it to Android's installer. The APK installs **in place** over the old version, keeping your places, home layout, alert settings and widgets.
 
-- **Notifications** — only when you turn on weather notifications or send a test alert.
-- **Location** — only when you tap **Use my current location**. Notifications use the saved monitored place and do not need background location.
-- **Internet** — to fetch forecasts and look up place names.
+The first update asks you to allow **Install unknown apps** for Weather Pal once — Weather Pal opens that setting for you. Android's installer always shows the final confirmation. **Later** hides the prompt for 24 hours for that version; it will ask again after that or when you check manually.
 
-### Good to know
+## What's new in v2.0.0
 
-- This is a **pre-release, debug-signed build**, not a Play Store production release. It is larger than a release build (about 65 MB) and has not been hardened/minified.
-- Weather notifications are **generated on-device with Android WorkManager**. Delivery can be delayed by Doze or battery saver. There is no remote push server.
-- Severe-weather alerts are heuristic signals from the averaged forecast, **not official weather warnings**. Always follow your local meteorological service for safety decisions.
-- English-only UI; the app uses a single light brand theme with a day/night-adaptive hero.
-- The default place on first launch is Cape Town, South Africa; search or use current location to change it.
+- **New name and identity** — the app is now **Weather Pal**, with a friendly new cloud-pal logo, adaptive icon and themed monochrome icon.
+- **Much faster** — optimized release build with R8 shrinking and resource shrinking: about **3.3 MB** instead of the old 65 MB debug build, with a dramatically faster cold start and smooth scrolling.
+- **Tap any hour or day** — every hour in the Next 24 hours strip (and every day in the 7-day outlook) opens a full detail screen with metrics, temperature/rain/wind timelines, daylight position and an hour-by-hour list.
+- **Your home, your way** — reorder or hide Home sections by dragging the handle or using the arrows: At a glance, Next 24 hours, 7-day outlook, Rain timeline, Sun & daylight, and How we averaged it. Layout is saved automatically.
+- **Home-screen widgets** — Current conditions, Next hours and 7-day outlook widgets in the launcher's widget picker. They follow your active place, refresh in the background every 30 minutes, and tapping an hour or day opens its detail screen.
+- **In-app updates** — update now or later, with download progress and in-place upgrade.
+- **Everything from before** — four-source robust averaging, full Sources breakdown, current location via GPS, saved places, rain/severe/daily notifications with quiet hours, and 34 passing unit tests.
 
-### Release history
+## Permissions
 
-| Version | Date | Status | Notes |
-| --- | --- | --- | --- |
-| v1.0.0 | 2026-12-18 | Pre-release | First installable debug build |
+- **Notifications** — requested when you enable weather alerts or send a test alert.
+- **Location** — requested only when you tap **Use my current location**.
+- **Install unknown apps** — requested only when you choose **Update now** for an in-app upgrade.
+- **Internet** — forecasts, place search and update checks.
+
+## Good to know
+
+- Weather notifications are local alerts generated by Android WorkManager; delivery can be delayed by Doze or battery saver. There is no remote push server.
+- Severe-weather alerts are heuristic signals from averaged forecasts, **not official weather warnings**. Follow your local meteorological service for safety decisions.
+- English-only UI. The default place on first launch is Cape Town, South Africa.
+- Widgets and the full app UI were exercised on an Android 16 (API 36) emulator. Widget rendering can vary slightly by launcher.
+
+## Release history
+
+| Version | Date | Notes |
+| --- | --- | --- |
+| v2.0.0 | 2026-12-18 | Weather Pal launch: faster release build, hourly/day detail screens, customizable home, widgets and in-app updates |
