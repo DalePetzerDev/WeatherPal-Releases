@@ -9,15 +9,15 @@ Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android
 - **Latest release:** [github.com/DalePetzerDev/WeatherPal-Releases/releases/latest](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/WeatherPal-Releases/releases](https://github.com/DalePetzerDev/WeatherPal-Releases/releases)
 
-## Current build — v2.0.5
+## Current build — v2.0.6
 
 | | |
 | --- | --- |
-| File | `WeatherPal-2.0.5.apk` |
-| Size | 3.29 MB (3,450,681 bytes) |
-| SHA-256 | `AFFE14BEE16C949A86EE087B1BCBED6CE0DC2AB48345F2EE29785C885D883972` |
+| File | `WeatherPal-2.0.6.apk` |
+| Size | 3.29 MB (3,450,676 bytes) |
+| SHA-256 | `9DECC52E6DE23E2E84B4AC210F6A204290615A3C0D15C2163433BFC03471519B` |
 | Package | `com.weatherpal.app` |
-| Version | 2.0.5 (versionCode 7) |
+| Version | 2.0.6 (versionCode 8) |
 | Android | 16+ (minSdk 36, targetSdk 36) |
 | Build type | Release-signed, R8-optimized |
 | Signing certificate SHA-256 | `ee4f394c15b8bad0b48629777740641e9becd2e123f916a52087cbb535d0f31d` |
@@ -27,26 +27,26 @@ Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest) on an Android 16+ device.
-2. Download `WeatherPal-2.0.5.apk` (or the latest version offered).
+2. Download `WeatherPal-2.0.6.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 
 **With adb**
 
 ```powershell
-adb install -r WeatherPal-2.0.5.apk
+adb install -r WeatherPal-2.0.6.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\WeatherPal-2.0.5.apk -Algorithm SHA256
+Get-FileHash .\WeatherPal-2.0.6.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
 
 ## In-app updates + update notification
 
-Weather Pal checks this repository for a newer release **every time you open the app**, shows an update prompt automatically and posts **one push notification** for that release version.
+Weather Pal checks this repository for a newer release **in the background (hourly, plus with every 30-minute widget refresh while a widget is placed)** and **every time you open the app**. It shows an update prompt automatically and posts **one push notification** for that release version — even if you haven't opened the app since the release went live.
 
 - **Update now** downloads the APK inside the app, verifies it (SHA-256 when GitHub provides a digest, plus package name, signing key and a higher version code), then hands it to Android's installer. The APK installs **in place**, keeping your places, home layout, alert settings and widgets.
 - **Later** hides the prompt and clears the update alert for the current session; the next time you open the app it asks again (without sending a second notification for the same version).
@@ -55,8 +55,10 @@ Weather Pal checks this repository for a newer release **every time you open the
 - If notifications aren't allowed when the first update is found, Weather Pal asks once for notification permission while the prompt is showing. If allowed, the single alert posts immediately; declined means no update alert, but the in-app prompt still works.
 - The **Check for an update now** button under **Customize → App updates** is only an optional fallback.
 
-## What's in v2.0.5
+## What's in v2.0.6
 
+- **Update notifications now arrive while the app is closed** — an hourly WorkManager check (`UpdateCheckWorker`) and the 30-minute widget refresh both check GitHub for a newer release and post the single "Weather Pal vX.Y.Z is available" notification. Still one notification per release version (same saved dedupe as the in-app prompt); the in-app prompt still appears every time you open the app.
+- **Alert schedules re-sync on every app start** and use WorkManager `UPDATE` so opening the app never resets pending weather/daily alerts.
 - **Current 4×1 widget redesigned for big, readable text** — a rounded pill card with place, time and date (plus a refresh button) across the top, and five large readings in one row: **Temp, Feels like, Rain (mm), Clouds (%) and Humidity (%)**. Values are 21sp with clear labels and small icons; a slim variant without icons is used automatically on unusually short 4×1 slots. Tap anywhere to open Weather Pal; tap the arrow to refresh in the background.
 - **Current 4×2 widget** — larger card with condition, high/low, source agreement and update time.
 - **Today & next hours widget — four responsive layouts:**
@@ -91,6 +93,7 @@ Weather Pal checks this repository for a newer release **every time you open the
 
 | Version | Date | Notes |
 | --- | --- | --- |
+| v2.0.6 | 2026-12-18 | Background update checks (hourly worker + widget refresh) so update notifications arrive without opening the app; alert schedules re-synced on app start |
 | v2.0.5 | 2026-12-18 | Current 4×1 widget redesigned: pill card with place, time, date, refresh button and five big readings (temp, feels like, rain, clouds, humidity) |
 | v2.0.4 | 2026-12-18 | New Current 4×1 widget with temperature, condition, high/low and all six current stats |
 | v2.0.3 | 2026-12-18 | Today & next hours widget redesigned (current stats + 3-hourly timeline; 4×4 dashboard, 4×2 compact, 2×4 tall, 5×1 strip); one update push notification per new version |
