@@ -9,15 +9,15 @@ Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android
 - **Latest release:** [github.com/DalePetzerDev/WeatherPal-Releases/releases/latest](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/WeatherPal-Releases/releases](https://github.com/DalePetzerDev/WeatherPal-Releases/releases)
 
-## Current build — v2.2.1
+## Current build — v2.2.2
 
 | | |
 | --- | --- |
-| File | `WeatherPal-2.2.1.apk` |
-| Size | 3.38 MB (3,548,969 bytes) |
-| SHA-256 | `E02E0EE3BFEC52B5828DC489EA2371DF97CB7245CF92E808458628EA54A67D52` |
+| File | `WeatherPal-2.2.2.apk` |
+| Size | 3.38 MB (3,548,960 bytes) |
+| SHA-256 | `780D8248FB77338AC3ED63D8F1EC4D5A8970A6011A35A68CCDAD486F6543DF4C` |
 | Package | `com.weatherpal.app` |
-| Version | 2.2.1 (versionCode 12) |
+| Version | 2.2.2 (versionCode 13) |
 | Android | 16+ (minSdk 36, targetSdk 36) |
 | Build type | Release-signed, R8-optimized |
 | Signing certificate SHA-256 | `ee4f394c15b8bad0b48629777740641e9becd2e123f916a52087cbb535d0f31d` |
@@ -27,19 +27,19 @@ Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest) on an Android 16+ device.
-2. Download `WeatherPal-2.2.1.apk` (or the latest version offered).
+2. Download `WeatherPal-2.2.2.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 
 **With adb**
 
 ```powershell
-adb install -r WeatherPal-2.2.1.apk
+adb install -r WeatherPal-2.2.2.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\WeatherPal-2.2.1.apk -Algorithm SHA256
+Get-FileHash .\WeatherPal-2.2.2.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -55,16 +55,19 @@ Weather Pal checks this repository for a newer release **in the background (hour
 - If notifications aren't allowed when the first update is found, Weather Pal asks once for notification permission while the prompt is showing. If allowed, the single alert posts immediately; declined means no update alert, but the in-app prompt still works.
 - The **Check for an update now** button under **Customize → App updates** is only an optional fallback.
 
-## What's in v2.2.1
+## What's in v2.2.2
 
-- **Per-day fishing & tide info on Day detail** — tap any day in the 7-day outlook and its Day detail screen now opens with a **Tides & fishing** card for that exact date:
+- **Per-day fishing info moved below the weather on Day detail** — when you open a day, the **Tides & fishing** card now appears *after* all the weather information (summary, temperature/rain/wind timelines, sun & daylight and the hour-by-hour list), just before the footer. All per-day fishing/tide content is unchanged; only its position moved so the weather forecast comes first.
+- **Everything from v2.2.1:**
+
+- **Per-day fishing & tide info on Day detail** — tap any day in the 7-day outlook and its Day detail screen includes a **Tides & fishing** card for that exact date:
   - that day's moon phase/illumination, moonrise/moonset, moon overhead/underfoot and all major/minor/dawn/dusk windows with time ranges;
   - that day's fishing outlook score (Excellent / Good / Fair / Poor) with contributing factors;
   - that day's daytime wind (average, gusts, direction), midday pressure + trend, rain chance/expected mm and cloud cover;
   - that day's tides (full-day tide curve plus that date's high/low times and heights) and daily sea conditions (wave avg/max + period/direction, swell, wind waves, sea-surface temperature, current) for coastal places.
 - **7-day fishing outlook strip** in the Home “Tides & fishing” card — each day's label and score; tap a day to jump to its Day detail fishing report.
 - **Day detail sunrise/sunset now matches the selected day** instead of always using today's times.
-- **Everything from v2.2.0:**
+**Everything from v2.2.0:**
 
 - **New “Tides & fishing” Home section** (visible by default; reorder or hide it in Customize):
   - **Solunar fishing times worldwide:** moon phase and illumination, next moonrise/moonset, moon overhead/underfoot, major (±1 h) and minor (±30 min) feeding windows, plus dawn/dusk bite windows; a **Best fishing times** list for the next 48 hours with the active/next window highlighted and a solunar day rating.
@@ -120,6 +123,7 @@ Weather Pal checks this repository for a newer release **in the background (hour
 
 | Version | Date | Notes |
 | --- | --- | --- |
+| v2.2.2 | 2026-12-27 | Day detail: per-day Tides & fishing card moved below the weather info (after hourly list) instead of at the top |
 | v2.2.1 | 2026-12-27 | Per-day Tides & fishing card on Day detail (that day's solunar windows, outlook, wind/pressure/rain, tide curve & tides, sea averages), 7-day fishing outlook strip on Home, day-specific sunrise/sunset |
 | v2.2.0 | 2026-12-25 | New "Tides & fishing" Home section: solunar feeding times (moon phase, moonrise/set, major/minor windows, dawn/dusk), coastal tides with next high/low and 24h curve, waves/swell/sea temperature/current and a heuristic fishing outlook |
 | v2.1.0 | 2026-12-25 | Suburb-level search & reverse geocoding (Photon/OSM); automatic hourly current-location tracking with relabelling when you move suburbs; eight weather sources with per-source on/off switches (added ECMWF IFS, NOAA GFS, NWS, 7Timer) |
