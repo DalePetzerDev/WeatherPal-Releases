@@ -1,6 +1,6 @@
 # Weather Pal — Releases
 
-Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android 16+** that averages up to eight independent forecasts (with per-source switches) and lets you shape the home screen, add widgets and control every notification.
+Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android 16+** that averages up to nine independent forecasts (with per-source switches) and lets you shape the home screen, add widgets and control every notification.
 
 > **This repository contains release binaries and install notes only. No source code lives here.** The source is maintained in a private repository.
 
@@ -9,15 +9,15 @@ Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android
 - **Latest release:** [github.com/DalePetzerDev/WeatherPal-Releases/releases/latest](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/WeatherPal-Releases/releases](https://github.com/DalePetzerDev/WeatherPal-Releases/releases)
 
-## Current build — v2.2.2
+## Current build — v2.3.0
 
 | | |
 | --- | --- |
-| File | `WeatherPal-2.2.2.apk` |
-| Size | 3.38 MB (3,548,960 bytes) |
-| SHA-256 | `780D8248FB77338AC3ED63D8F1EC4D5A8970A6011A35A68CCDAD486F6543DF4C` |
+| File | `WeatherPal-2.3.0.apk` |
+| Size | 3.40 MB (3,565,356 bytes) |
+| SHA-256 | `B5023FEC7FA4082D4A35D4410AD6C74AE7FFE2A76BA83E4ED45B2D84161FBA75` |
 | Package | `com.weatherpal.app` |
-| Version | 2.2.2 (versionCode 13) |
+| Version | 2.3.0 (versionCode 14) |
 | Android | 16+ (minSdk 36, targetSdk 36) |
 | Build type | Release-signed, R8-optimized |
 | Signing certificate SHA-256 | `ee4f394c15b8bad0b48629777740641e9becd2e123f916a52087cbb535d0f31d` |
@@ -27,19 +27,19 @@ Installable APKs for **Weather Pal**, a fast, friendly weather app for **Android
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/WeatherPal-Releases/releases/latest) on an Android 16+ device.
-2. Download `WeatherPal-2.2.2.apk` (or the latest version offered).
+2. Download `WeatherPal-2.3.0.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 
 **With adb**
 
 ```powershell
-adb install -r WeatherPal-2.2.2.apk
+adb install -r WeatherPal-2.3.0.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\WeatherPal-2.2.2.apk -Algorithm SHA256
+Get-FileHash .\WeatherPal-2.3.0.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -55,7 +55,19 @@ Weather Pal checks this repository for a newer release **in the background (hour
 - If notifications aren't allowed when the first update is found, Weather Pal asks once for notification permission while the prompt is showing. If allowed, the single alert posts immediately; declined means no update alert, but the in-app prompt still works.
 - The **Check for an update now** button under **Customize → App updates** is only an optional fallback.
 
-## What's in v2.2.2
+## What's in v2.3.0
+
+- **Thunderstorms are no longer hidden:**
+  - **DWD ICON** joins as a ninth forecast source (global, fetched via Open-Meteo, enabled by default, switchable in Sources). Live check at East London on 28 Dec: ICON forecast thunderstorms at 21:00 while best-match/ECMWF/GFS showed only cloud — the app now fetches ICON.
+  - **Thunder-aware consensus:** if any reporting source flags thunder for the current conditions or an hourly slot, the consensus code becomes thunder (the most severe thunder code present) instead of being out-voted by cloud/rain readings. Home hero, hourly strip, day view, widgets and alerts all show it.
+- **Two-stage thunder & 80%+ rain lead alerts:**
+  - A **heads-up roughly 2–3 hours before** the expected start and a **reminder about 1 hour before** (or “Starting now” if first caught in the current hour).
+  - Covers any forecast thunder spell **and** any hour with **80%+ chance of rain**; messages include the **rough start time** (e.g. *“2–3 hours ahead: thunderstorms and rain (up to 80% chance) likely from around 21:00”*).
+  - One heads-up and one final per storm event (persisted dedupe); works even if the periodic interval is 3 h/6 h because one-time follow-up checks are queued ~2.5 h and ~55 min before the event from every fresh forecast.
+  - Uses the **Severe weather** switch for thunder and **Rain is coming** for rain-only 80% events, respects quiet hours, and skips the older generic alerts for the same event to avoid duplicates.
+  - **Alerts → Live preview** shows a new **Thunder & heavy rain** row with the detected spell, start time, peak rain chance and an example push.
+- **Fresher forecast on return:** coming back to the app after 15+ minutes refreshes the active forecast automatically.
+- **Everything from v2.2.2:**
 
 - **Per-day fishing info moved below the weather on Day detail** — when you open a day, the **Tides & fishing** card now appears *after* all the weather information (summary, temperature/rain/wind timelines, sun & daylight and the hour-by-hour list), just before the footer. All per-day fishing/tide content is unchanged; only its position moved so the weather forecast comes first.
 - **Everything from v2.2.1:**
@@ -112,6 +124,7 @@ Weather Pal checks this repository for a newer release **in the background (hour
 - Geocoding uses Photon (OpenStreetMap data © OpenStreetMap contributors, ODbL) with Open-Meteo and BigDataCloud as fallbacks.
 - **Tides & fishing:** solunar windows (moon phase, moonrise/set, overhead/underfoot, dawn/dusk) are calculated from the device clock and your place's coordinates. Tides, waves, sea temperature and currents come from the Open-Meteo Marine API (Météo-France/Copernicus Marine and wave models). They are approximate estimates relative to mean sea level and are **not for navigation or marine safety**; always check official marine forecasts and warnings. The fishing score is a transparent heuristic, not a guarantee.
 - Tides and sea conditions only appear when the place is near coastal waters covered by the marine model (within ~80 km of the returned sea grid point with non-empty values); inland places still get solunar times and weather-based fishing conditions.
+- **Thunder alerts are best-effort and forecast-based:** thunder is convective/localised, so if no enabled forecast model predicts thunder for an hour the app cannot detect it. With DWD ICON enabled and any-source thunder winning the consensus, a single model's thunder signal is surfaced. Lead alerts require **Severe weather** (thunder) or **Rain is coming** (80%+ rain) to be on, notification permission granted, and are suppressed during quiet hours. Check frequency stays as you set it, but one-time heads-up/1-hour follow-ups are queued from every fresh forecast so both alerts normally arrive on time; Android Doze/battery savers can still delay WorkManager jobs.
 - Day detail fishing info is available for each of the seven forecast days; per-day solunar times are anchored to that day's local midnight-to-midnight window, and per-day tide/marine averages use the Open-Meteo Marine hourly values that fall on that local day.
 - Already have the older Next hours widget? It keeps its slot and switches to the clean compact layout; resize it taller (4 × 4 or more) or remove and re-add it for the full dashboard.
 - Widget rendering depends on your launcher's cell heights; the widget picks its layout from its actual footprint and adapts on resize.
@@ -123,6 +136,7 @@ Weather Pal checks this repository for a newer release **in the background (hour
 
 | Version | Date | Notes |
 | --- | --- | --- |
+| v2.3.0 | 2026-12-28 | DWD ICON added as 9th source; thunder-aware consensus (any thunder wins); two-stage thunder & 80%+ rain lead alerts (2–3 h heads-up + ~1 h reminder with rough start time) via scheduled follow-ups; Alerts live preview row; auto-refresh active forecast on return after 15 min |
 | v2.2.2 | 2026-12-27 | Day detail: per-day Tides & fishing card moved below the weather info (after hourly list) instead of at the top |
 | v2.2.1 | 2026-12-27 | Per-day Tides & fishing card on Day detail (that day's solunar windows, outlook, wind/pressure/rain, tide curve & tides, sea averages), 7-day fishing outlook strip on Home, day-specific sunrise/sunset |
 | v2.2.0 | 2026-12-25 | New "Tides & fishing" Home section: solunar feeding times (moon phase, moonrise/set, major/minor windows, dawn/dusk), coastal tides with next high/low and 24h curve, waves/swell/sea temperature/current and a heuristic fishing outlook |
